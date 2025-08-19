@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# No_Machine
+
+A web application that helps you set professional boundaries with AI-generated responses and humorous visual concepts.
+
+## Features
+
+- **Reformed People-Pleaser AI Coach**: Get personalized boundary scripts with a reformed doormat's wisdom
+- **Three Response Styles**: 
+  - 🟢 The Soft No (Relationship Preserving)
+  - 🟡 The Clear No (Professional & Direct) 
+  - 🔴 The Wall (Non-Negotiable)
+- **Visual Mood Lighteners**: Funny images to dissolve anxiety around boundary-setting
+- **Copy-Paste Scripts**: Ready-to-use boundary scripts you can actually send
+- **History Tracking**: Save and review your past boundaries
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 with App Router, TypeScript, Tailwind CSS
+- **Authentication**: Supabase Auth with SSR support
+- **AI APIs**: Anthropic Claude Opus 4.1 (text generation), FAL.ai Flux Realism (image generation)
+- **Database**: Supabase PostgreSQL
+- **Deployment**: Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+1. Node.js 18+ and npm
+2. Supabase account and project
+3. Anthropic API key
+4. FAL.ai API key
+
+### Setup
+
+1. Clone and install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd no_machine
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up environment variables:
+```bash
+cp .env.local.example .env.local
+# Fill in your API keys and Supabase credentials
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up Supabase database:
+   - Create a new project at [supabase.com](https://supabase.com)
+   - Run the SQL schema from `CLAUDE.md`
+   - Enable Row Level Security (RLS)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+Visit http://localhost:3000 to see the application.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anonymous key  
+- `ANTHROPIC_API_KEY` - Your Anthropic Claude API key
+- `FAL_KEY` - Your FAL.ai API key
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database Schema
 
-## Deploy on Vercel
+The application uses a simple schema with a `boundaries` table to store user scenarios and generated responses. See `CLAUDE.md` for the complete schema.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app is designed to be deployed on Vercel:
+
+1. Connect your GitHub repository to Vercel
+2. Set environment variables in Vercel dashboard
+3. Deploy
+
+## From a Former Yes-Aholic
+
+*"The discomfort of saying no lasts 5 minutes. The resentment from saying yes lasts weeks."*
+
+Happy boundary setting! 🚧
