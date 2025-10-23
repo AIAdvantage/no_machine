@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "No_Machine - Professional Boundary Setting",
-  description: "AI-powered tool to help you set professional boundaries with confidence and humor",
+  description: "AI-powered tool to help you set professional boundaries with confidence and clarity",
 };
 
 export default function RootLayout({
@@ -16,10 +13,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} antialiased`}>
-        <main className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-          {children}
-        </main>
+      <body className="antialiased">
+        {children}
       </body>
     </html>
   );

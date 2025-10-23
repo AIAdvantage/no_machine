@@ -19,33 +19,33 @@ export default async function Dashboard() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <Link href="/dashboard" className="text-2xl font-bold text-gray-900">
+      <header className="border-b border-gray-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-6">
+            <Link href="/dashboard" className="text-lg font-light text-gray-900">
               No_Machine
             </Link>
-            
-            <div className="flex items-center space-x-4">
-              <Link 
+
+            <div className="flex items-center space-x-6 text-sm">
+              <Link
                 href="/dashboard/history"
-                className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors"
+                className="flex items-center space-x-1 text-gray-600 hover:text-gray-900 transition-colors"
               >
-                <History className="h-5 w-5" />
+                <History className="h-4 w-4" />
                 <span>History</span>
               </Link>
-              
-              <div className="flex items-center space-x-2 text-gray-600">
-                <User className="h-5 w-5" />
-                <span className="text-sm">{user.email}</span>
+
+              <div className="flex items-center space-x-1 text-gray-500">
+                <User className="h-4 w-4" />
+                <span className="text-xs">{user.email}</span>
               </div>
-              
+
               <form action="/auth/signout" method="post">
                 <button
                   type="submit"
-                  className="flex items-center space-x-2 text-gray-600 hover:text-red-600 transition-colors"
+                  className="flex items-center space-x-1 text-gray-600 hover:text-gray-900 transition-colors"
                 >
-                  <LogOut className="h-5 w-5" />
+                  <LogOut className="h-4 w-4" />
                   <span>Sign out</span>
                 </button>
               </form>
@@ -55,13 +55,13 @@ export default async function Dashboard() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="mb-12 space-y-2">
+          <h1 className="text-2xl font-light text-gray-900">
             Boundary Generator
           </h1>
-          <p className="text-gray-600">
-            What boundary scenario are you struggling with? Give me the details - who&apos;s involved, what they want, and why it&apos;s hard to say no.
+          <p className="text-sm text-gray-500">
+            Describe your scenario - who&apos;s involved, what they want, and why it&apos;s hard to say no.
           </p>
         </div>
 

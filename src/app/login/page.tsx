@@ -9,29 +9,29 @@ export default async function LoginPage({
   const params = await searchParams
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <Link href="/" className="text-3xl font-bold text-gray-900 hover:text-indigo-600 transition-colors">
+      <div className="max-w-md w-full space-y-12">
+        <div className="text-center space-y-4">
+          <Link href="/" className="text-2xl font-light text-gray-900 hover:text-gray-600 transition-colors">
             No_Machine
           </Link>
-          <h2 className="mt-6 text-2xl font-semibold text-gray-900">
+          <h2 className="mt-6 text-xl font-light text-gray-900">
             Ready to set some boundaries?
           </h2>
-          <p className="mt-2 text-gray-600">
+          <p className="text-sm text-gray-500">
             Sign in to start your boundary-setting journey
           </p>
         </div>
-        
-        <form className="mt-8 space-y-6 bg-white p-8 rounded-xl shadow-lg">
+
+        <form className="space-y-6 border border-gray-200 p-8">
           {params?.message && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-              <p className="text-red-800 text-sm">{params.message}</p>
+            <div className="border-l-2 border-red-600 pl-3">
+              <p className="text-red-600 text-xs">{params.message}</p>
             </div>
           )}
-          
+
           <div className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="email" className="block text-xs text-gray-500 mb-2">
                 Email address
               </label>
               <input
@@ -40,13 +40,13 @@ export default async function LoginPage({
                 type="email"
                 autoComplete="email"
                 required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="block w-full px-3 py-2 border border-gray-300 text-sm focus:outline-none focus:border-gray-900"
                 placeholder="your@email.com"
               />
             </div>
-            
+
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="password" className="block text-xs text-gray-500 mb-2">
                 Password
               </label>
               <input
@@ -55,7 +55,7 @@ export default async function LoginPage({
                 type="password"
                 autoComplete="current-password"
                 required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="block w-full px-3 py-2 border border-gray-300 text-sm focus:outline-none focus:border-gray-900"
                 placeholder="Your password"
               />
             </div>
@@ -64,27 +64,27 @@ export default async function LoginPage({
           <div className="flex space-x-4">
             <button
               formAction={login}
-              className="flex-1 bg-indigo-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-indigo-700 transition-colors"
+              className="flex-1 border border-gray-900 text-gray-900 px-4 py-2 text-sm hover:bg-gray-900 hover:text-white transition-colors"
             >
               Log in
             </button>
             <button
               formAction={signup}
-              className="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-md font-semibold hover:bg-gray-200 transition-colors"
+              className="flex-1 border border-gray-300 text-gray-700 px-4 py-2 text-sm hover:border-gray-900 hover:text-gray-900 transition-colors"
             >
               Sign up
             </button>
           </div>
-          
-          <div className="text-center">
-            <p className="text-sm text-gray-500">
+
+          <div className="text-center border-t pt-4">
+            <p className="text-xs text-gray-400">
               New here? No worries! Just use the same form to create an account.
             </p>
           </div>
         </form>
-        
-        <div className="text-center text-sm text-gray-500">
-          <Link href="/" className="text-indigo-600 hover:text-indigo-500">
+
+        <div className="text-center text-xs text-gray-500">
+          <Link href="/" className="hover:text-gray-900 transition-colors">
             ← Back to home
           </Link>
         </div>

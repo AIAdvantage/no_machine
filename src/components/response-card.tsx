@@ -21,87 +21,46 @@ export default function ResponseCard({ response }: ResponseCardProps) {
     }
   }
 
-  const getCardColor = () => {
-    switch (response.type) {
-      case 'soft':
-        return 'bg-green-50 border-green-200'
-      case 'medium':
-        return 'bg-yellow-50 border-yellow-200'
-      case 'firm':
-        return 'bg-red-50 border-red-200'
-      default:
-        return 'bg-gray-50 border-gray-200'
-    }
-  }
-
-  const getHeaderColor = () => {
-    switch (response.type) {
-      case 'soft':
-        return 'text-green-800'
-      case 'medium':
-        return 'text-yellow-800'
-      case 'firm':
-        return 'text-red-800'
-      default:
-        return 'text-gray-800'
-    }
-  }
-
-  const getTextColor = () => {
-    switch (response.type) {
-      case 'soft':
-        return 'text-green-700'
-      case 'medium':
-        return 'text-yellow-700'
-      case 'firm':
-        return 'text-red-700'
-      default:
-        return 'text-gray-700'
-    }
-  }
-
   return (
-    <div className={`rounded-lg border p-6 ${getCardColor()}`}>
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center space-x-2">
-          <span className="text-2xl">{response.emoji}</span>
-          <h3 className={`font-semibold ${getHeaderColor()}`}>
-            {response.title}
-          </h3>
-        </div>
+    <div className="border border-gray-200 p-6 space-y-6">
+      <div className="flex items-center space-x-2">
+        <span className="text-xl">{response.emoji}</span>
+        <h3 className="text-sm font-medium text-gray-900">
+          {response.title}
+        </h3>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         <div>
-          <p className={`text-sm font-medium ${getTextColor()}`}>Use when:</p>
-          <p className={`text-sm ${getTextColor()}`}>{response.useWhen}</p>
+          <p className="text-xs text-gray-500 mb-1">Use when</p>
+          <p className="text-xs text-gray-900">{response.useWhen}</p>
         </div>
 
-        <div className="bg-white rounded-lg p-4 border-l-4 border-l-current">
-          <p className={`text-sm font-medium ${getTextColor()} mb-2`}>Script:</p>
-          <p className="text-gray-900 font-medium">&quot;{response.script}&quot;</p>
-          
+        <div className="border-l-2 border-gray-900 pl-4 space-y-3">
+          <p className="text-xs text-gray-500">Script</p>
+          <p className="text-sm text-gray-900">&quot;{response.script}&quot;</p>
+
           <button
             onClick={handleCopy}
-            className={`mt-2 flex items-center space-x-1 text-sm ${getTextColor()} hover:opacity-75 transition-opacity`}
+            className="flex items-center space-x-1 text-xs text-gray-600 hover:text-gray-900 transition-colors"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4" />
-                <span>Copied!</span>
+                <Check className="h-3 w-3" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4" />
-                <span>Copy script</span>
+                <Copy className="h-3 w-3" />
+                <span>Copy</span>
               </>
             )}
           </button>
         </div>
 
         <div>
-          <p className={`text-sm font-medium ${getTextColor()}`}>Why it works:</p>
-          <p className={`text-sm ${getTextColor()}`}>{response.whyItWorks}</p>
+          <p className="text-xs text-gray-500 mb-1">Why it works</p>
+          <p className="text-xs text-gray-900">{response.whyItWorks}</p>
         </div>
       </div>
     </div>
